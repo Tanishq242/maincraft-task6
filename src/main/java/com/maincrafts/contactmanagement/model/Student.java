@@ -1,4 +1,4 @@
-package com.maincrafts.contactmanagement.entity;
+package com.maincrafts.contactmanagement.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -8,12 +8,12 @@ import lombok.Data;
 
 @Entity
 @Data
-public class User {
-
+public class Student {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
 
-    private String username;
-    private String password;
+    private String name;
+    private String email;
+    private String course;
 }

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+          --bg: #0f1117;
+          --surface: #181c27;
+          --card: #1e2333;
+          --border: rgba(255,255,255,0.07);
+          --border-hover: rgba(255,255,255,0.14);
+          --accent: #5b6ef5;
+          --accent-glow: rgba(91,110,245,0.18);
+          --accent-soft: rgba(91,110,245,0.12);
+          --text: #e8eaf2;
+          --muted: #6b7280;
+          --muted2: #9ca3af;
+          --danger: #f25f5c;
+          --success: #34d399;
+          --tag-bg: rgba(91,110,245,0.14);
+        }
+
+        body {
+          background: var(--bg);
+          min-height: 100vh;
+          font-family: 'DM Sans', sans-serif;
+          color: var(--text);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding: 48px 16px 80px;
+        }
+
+        .page {
+          width: 100%;
+          max-width: 720px;
+        }
+
+        .header {
+          margin-bottom: 36px;
+        }
+
+        .header-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 6px;
+        }
+
+        h2 {
+          font-size: 1.6rem;
+          font-weight: 500;
+          letter-spacing: -0.02em;
+          color: var(--text);
+        }
+
+        .count-badge {
+          font-family: 'DM Mono', monospace;
+          font-size: 0.72rem;
+          padding: 4px 10px;
+          background: var(--accent-soft);
+          color: var(--accent);
+          border-radius: 20px;
+          border: 1px solid rgba(91,110,245,0.25);
+        }
+
+        .subtitle {
+          font-size: 0.82rem;
+          color: var(--muted);
+        }
+
+        .form-panel {
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: 16px;
+          padding: 28px;
+          margin-bottom: 28px;
+        }
+
+        .form-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr 1fr;
+          gap: 14px;
+          margin-bottom: 18px;
+        }
+
+        .field {
+          display: flex;
+          flex-direction: column;
+          gap: 7px;
+        }
+
+        label {
+          font-size: 0.7rem;
+          font-weight: 500;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: var(--muted2);
+        }
+
+        input {
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 11px 14px;
+          font-family: 'DM Sans', sans-serif;
+          font-size: 0.88rem;
+          color: var(--text);
+          outline: none;
+          transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input::placeholder { color: var(--muted); }
+
+        input:focus {
+          border-color: var(--accent);
+          box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .btn-row {
+          display: flex;
+          justify-content: flex-end;
+        }
+
+        button#addBtn {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          background: var(--accent);
+          color: #fff;
+          border: none;
+          border-radius: 10px;
+          padding: 11px 22px;
+          font-family: 'DM Sans', sans-serif;
+          font-size: 0.85rem;
+          font-weight: 500;
+          cursor: pointer;
+          transition: opacity 0.2s, transform 0.15s;
+        }
+
+        button#addBtn:hover { opacity: 0.88; }
+        button#addBtn:active { transform: scale(0.97); }
+
+        .plus-icon {
+          width: 16px;
+          height: 16px;
+          display: grid;
+          place-items: center;
+        }
+
+        .search-bar {
+          position: relative;
+          margin-bottom: 16px;
+        }
+
+        .search-bar input {
+          width: 100%;
+          padding-left: 38px;
+        }
+
+        .search-icon {
+          position: absolute;
+          left: 13px;
+          top: 50%;
+          transform: translateY(-50%);
+          color: var(--muted);
+          font-size: 14px;
+          pointer-events: none;
+        }
+
+        .empty-state {
+          text-align: center;
+          padding: 56px 0;
+          color: var(--muted);
+        }
+
+        .empty-icon {
+          font-size: 36px;
+          margin-bottom: 12px;
+          opacity: 0.4;
+        }
+
+        .empty-state p {
+          font-size: 0.88rem;
+        }
+
+        #list {
+          list-style: none;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .student-card {
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: 14px;
+          padding: 18px 20px;
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          animation: slideIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+          transition: border-color 0.2s;
+        }
+
+        .student-card:hover {
+          border-color: var(--border-hover);
+        }
+
+        @keyframes slideIn {
+          from { opacity: 0; transform: translateY(10px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .avatar {
+          width: 42px;
+          height: 42px;
+          border-radius: 50%;
+          background: var(--accent-soft);
+          border: 1px solid rgba(91,110,245,0.25);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: 500;
+          font-size: 0.85rem;
+          color: var(--accent);
+          flex-shrink: 0;
+          letter-spacing: 0.03em;
+        }
+
+        .student-info {
+          flex: 1;
+          min-width: 0;
+        }
+
+        .student-name {
+          font-size: 0.95rem;
+          font-weight: 500;
+          color: var(--text);
+          margin-bottom: 4px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .student-email {
+          font-family: 'DM Mono', monospace;
+          font-size: 0.72rem;
+          color: var(--muted2);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .course-tag {
+          font-size: 0.72rem;
+          font-weight: 500;
+          padding: 4px 10px;
+          background: var(--tag-bg);
+          color: var(--accent);
+          border-radius: 20px;
+          border: 1px solid rgba(91,110,245,0.2);
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+
+        .delete-btn {
+          background: transparent;
+          border: 1px solid transparent;
+          border-radius: 8px;
+          width: 32px;
+          height: 32px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: var(--muted);
+          cursor: pointer;
+          transition: color 0.2s, border-color 0.2s, background 0.2s;
+          flex-shrink: 0;
+        }
+
+        .delete-btn:hover {
+          color: var(--danger);
+          border-color: rgba(242,95,92,0.25);
+          background: rgba(242,95,92,0.08);
+        }
+
+        .toast {
+          position: fixed;
+          bottom: 28px;
+          right: 28px;
+          background: var(--success);
+          color: #0a2a1e;
+          font-size: 0.82rem;
+          font-weight: 500;
+          padding: 10px 18px;
+          border-radius: 10px;
+          opacity: 0;
+          transform: translateY(8px);
+          transition: opacity 0.25s, transform 0.25s;
+          pointer-events: none;
+        }
+
+        .toast.show {
+          opacity: 1;
+          transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+
+    <div class="header">
+        <div class="header-top">
+            <h2>Students</h2>
+            <span class="count-badge" id="countBadge">0 enrolled</span>
+        </div>
+        <p class="subtitle">Manage and track enrolled students</p>
+    </div>
+
+    <div class="form-panel">
+        <div class="form-grid">
+            <div class="field">
+                <label for="name">Full Name</label>
+                <input id="name" placeholder="e.g. Ada Lovelace">
+            </div>
+            <div class="field">
+                <label for="email">Email</label>
+                <input id="email" type="email" placeholder="ada@example.com">
+            </div>
+            <div class="field">
+                <label for="course">Course</label>
+                <input id="course" placeholder="e.g. Computer Science">
+            </div>
+        </div>
+        <div class="btn-row">
+            <button id="addBtn" onclick="addStudent()">
+                <span class="plus-icon">＋</span> Add Student
+            </button>
+        </div>
+    </div>
+
+    <div class="search-bar">
+        <span class="search-icon">⌕</span>
+        <input id="search" placeholder="Search by name, email or course..." oninput="renderList()">
+    </div>
+
+    <ul id="list"></ul>
+    <div id="emptyState" class="empty-state" style="display:none;">
+        <div class="empty-icon">◎</div>
+        <p>No students found. Add one above.</p>
+    </div>
+</div>
+
+<div class="toast" id="toast">Student added!</div>
+
+<script src="js/student.js"></script>
+<script>
+    let students = [];
+
+    function getInitials(name) {
+      return name.trim().split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function updateCount() {
+      const n = students.length;
+      document.getElementById('countBadge').textContent = n === 1 ? '1 enrolled' : `${n} enrolled`;
+    }
+
+    function renderList() {
+      const query = (document.getElementById('search').value || '').toLowerCase();
+      const filtered = students.filter(s =>
+        s.name.toLowerCase().includes(query) ||
+        s.email.toLowerCase().includes(query) ||
+        s.course.toLowerCase().includes(query)
+      );
+
+      const ul = document.getElementById('list');
+      const empty = document.getElementById('emptyState');
+
+      ul.innerHTML = '';
+
+      if (filtered.length === 0) {
+        empty.style.display = 'block';
+        empty.querySelector('p').textContent = students.length === 0
+          ? 'No students yet. Add one above.'
+          : 'No students match your search.';
+      } else {
+        empty.style.display = 'none';
+        filtered.forEach((s, i) => {
+          const li = document.createElement('li');
+          li.className = 'student-card';
+          li.innerHTML = `
+            <div class="avatar">${getInitials(s.name)}</div>
+            <div class="student-info">
+              <div class="student-name">${s.name}</div>
+              <div class="student-email">${s.email}</div>
+            </div>
+            <span class="course-tag">${s.course}</span>
+            <button class="delete-btn" onclick="removeStudent(${s.id})" title="Remove">✕</button>
+          `;
+          ul.appendChild(li);
+        });
+      }
+    }
+
+    function addStudent() {
+      const name   = document.getElementById('name').value.trim();
+      const email  = document.getElementById('email').value.trim();
+      const course = document.getElementById('course').value.trim();
+
+      if (!name || !email || !course) {
+        const inputs = ['name','email','course'];
+        inputs.forEach(id => {
+          if (!document.getElementById(id).value.trim()) {
+            document.getElementById(id).style.borderColor = '#f25f5c';
+            setTimeout(() => document.getElementById(id).style.borderColor = '', 1400);
+          }
+        });
+        return;
+      }
+
+      students.unshift({ id: Date.now(), name, email, course });
+      document.getElementById('name').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('course').value = '';
+
+      updateCount();
+      renderList();
+      showToast('Student added!');
+    }
+
+    function removeStudent(id) {
+      students = students.filter(s => s.id !== id);
+      updateCount();
+      renderList();
+    }
+
+    renderList();
+</script>
+</body>
+</html>

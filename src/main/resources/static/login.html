@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Epilogue:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+          --ink: #0d0d0d;
+          --paper: #f5f0e8;
+          --accent: #b5451b;
+          --muted: #9e9589;
+          --border: #c8c0b0;
+        }
+
+        body {
+          background: var(--paper);
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-family: 'Epilogue', sans-serif;
+          background-image:
+            repeating-linear-gradient(
+              0deg,
+              transparent,
+              transparent 27px,
+              rgba(180,170,150,0.18) 28px
+            );
+        }
+
+        .card {
+          width: 380px;
+          padding: 52px 44px 44px;
+          background: var(--paper);
+          border: 1px solid var(--border);
+          box-shadow:
+            4px 4px 0px var(--ink),
+            8px 8px 0px rgba(13,13,13,0.08);
+          position: relative;
+          animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes rise {
+          from { opacity: 0; transform: translateY(18px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .card::before {
+          content: '§';
+          font-family: 'Cormorant Garamond', serif;
+          font-size: 11px;
+          letter-spacing: 0.08em;
+          color: var(--muted);
+          position: absolute;
+          top: 16px;
+          left: 44px;
+        }
+
+        .card::after {
+          content: '';
+          position: absolute;
+          top: 28px;
+          left: 44px;
+          right: 44px;
+          height: 1px;
+          background: var(--border);
+        }
+
+        h2 {
+          font-family: 'Cormorant Garamond', serif;
+          font-weight: 300;
+          font-size: 2.6rem;
+          letter-spacing: -0.01em;
+          color: var(--ink);
+          margin-bottom: 6px;
+          line-height: 1;
+        }
+
+        .subtitle {
+          font-size: 0.72rem;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: var(--muted);
+          margin-bottom: 36px;
+        }
+
+        .field {
+          margin-bottom: 20px;
+          position: relative;
+        }
+
+        label {
+          display: block;
+          font-size: 0.68rem;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: var(--muted);
+          margin-bottom: 8px;
+        }
+
+        input {
+          width: 100%;
+          padding: 12px 0;
+          background: transparent;
+          border: none;
+          border-bottom: 1px solid var(--border);
+          font-family: 'Epilogue', sans-serif;
+          font-size: 0.95rem;
+          font-weight: 300;
+          color: var(--ink);
+          outline: none;
+          transition: border-color 0.2s;
+        }
+
+        input::placeholder {
+          color: var(--border);
+        }
+
+        input:focus {
+          border-bottom-color: var(--ink);
+        }
+
+        .field-line {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          width: 0;
+          height: 2px;
+          background: var(--accent);
+          transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        input:focus ~ .field-line {
+          width: 100%;
+        }
+
+        .btn-row {
+          margin-top: 36px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+
+        button {
+          font-family: 'Epilogue', sans-serif;
+          font-size: 0.72rem;
+          font-weight: 400;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          color: var(--paper);
+          background: var(--ink);
+          border: none;
+          padding: 13px 30px;
+          cursor: pointer;
+          position: relative;
+          overflow: hidden;
+          transition: background 0.2s;
+        }
+
+        button::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: var(--accent);
+          transform: translateX(-101%);
+          transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        button:hover::after { transform: translateX(0); }
+
+        button span { position: relative; z-index: 1; }
+
+        .forgot {
+          font-size: 0.68rem;
+          letter-spacing: 0.1em;
+          color: var(--muted);
+          text-decoration: none;
+          border-bottom: 1px solid var(--border);
+          padding-bottom: 1px;
+          transition: color 0.2s, border-color 0.2s;
+        }
+
+        .forgot:hover { color: var(--accent); border-color: var(--accent); }
+
+        .rule {
+          margin-top: 36px;
+          padding-top: 24px;
+          border-top: 1px solid var(--border);
+          font-size: 0.68rem;
+          letter-spacing: 0.1em;
+          color: var(--muted);
+          text-align: center;
+        }
+
+        .rule a {
+          color: var(--ink);
+          text-decoration: none;
+          border-bottom: 1px solid var(--ink);
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Login</h2>
+    <p class="subtitle">Welcome back</p>
+
+    <div class="field">
+        <label for="username">Username</label>
+        <input id="username" placeholder="your@email.com">
+        <div class="field-line"></div>
+    </div>
+
+    <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="••••••••">
+        <div class="field-line"></div>
+    </div>
+
+    <div class="btn-row">
+        <button onclick="login()"><span>Sign in →</span></button>
+        <a href="#" class="forgot">Forgot password?</a>
+    </div>
+
+    <div class="rule">No account? <a href="#">Create one</a></div>
+</div>
+
+<script src="js/auth.js"></script>
+
+</body>
+</html>

@@ -1,17 +1,18 @@
-package com.maincrafts.contactmanagement.entity;
+package com.maincrafts.contactmanagement.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import lombok.Data;
 
 @Entity
-public class Contact {
+@Data
+public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
 
-    private String name;
-    private String email;
-    private String message;
+    private String username;
+    private String password;
 }
